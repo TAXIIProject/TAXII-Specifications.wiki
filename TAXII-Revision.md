@@ -1,4 +1,5 @@
 This page contains proposed ideas for a future revision of TAXII. This page includes a list of current proposals along with a template to use for new proposals.
+
 |Status|Proposal|
 |------|--------|
 |Open|[[Remove X-Headers]]|
