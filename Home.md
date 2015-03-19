@@ -2,3 +2,4 @@ Welcome to the TAXII-Specifications wiki! These pages are used to document the c
 
 * [Use Cases](https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-Use-Cases)
 * [Alternate Bindings](https://github.com/TAXIIProject/TAXII-Specifications/wiki/Alternate-Bindings)
+* [TAXII Revision](https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-Revision)
