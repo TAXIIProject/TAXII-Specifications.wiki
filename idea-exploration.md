@@ -1,5 +1,7 @@
 Please note that everything on this page is a work in progress and subject to change. This page exists to discuss potential changes for a future revision of TAXII. The goal is to come up with an idea that is relatively concrete and could form the basis for a new revision of TAXII. The goal is not to come up with a complete specification. The wording on this page should be declarative (e.g, "Change this"), and a reader should interpret these statements as **potential** changes.
 
+Note that the genesis of this page is here: https://github.com/TAXIIProject/TAXII-Specifications/issues/74
+
 ### Tenets
 * Simplify where possible
 
