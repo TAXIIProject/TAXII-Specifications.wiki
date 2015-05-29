@@ -21,10 +21,10 @@ This section contains proposed changes. Each change should have for/against reas
  * Against: (No arguments yet)
 * Allow DNS discovery of TAXII, perhaps by using a TXT record
  * For: Allows TAXII endpoints to be discovered deterministically
- * Against If this was viewed as the primary or official method, certain organizations may have issues with that.
+ * Against If this was viewed as the primary or official method, certain organizations may have issues with that (although this doesn't need to be made mandatory - just allows Orgs to be 'more discoverable').
 * Use `HTTP Options` as the TAXII entry point. For a particular TAXII Server's TAXII URL, send an `HTTP Options` request to learn about that resource. This would subsume Discovery Request and Collection Information Request.
  * For: A native HTTP mechanism for discovering capabilities.
- * Against: (No arguments yet)
+ * Against: HTTP Options aren't cacheable. https://www.mnot.net/blog/2012/10/29/NO_OPTIONS. Also may require web servers used to be recompiled to include modifications to HTTP OPTIONS. 
 
 ### HTTP Options
 An HTTP Options request could look like this:
