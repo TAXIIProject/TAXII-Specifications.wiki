@@ -20,6 +20,7 @@ This page contains requirements for a TAXII 2.0 release. Please note that these 
 9. Scalable performance (These are "line in the sand" numbers and may change in the future)
  1. 50,000+ TAXII Clients
  2. 100 Million Messages per day
+10. Prioritize and support Use Cases
 
 ### Authentication and Authorization Requirements
 1. Defined authentication
@@ -34,13 +35,6 @@ This page contains requirements for a TAXII 2.0 release. Please note that these 
 3. User to Org sharing
 4. Device to Device sharing 
 5. Public Sharing 
-
-### Sharing Use Cases
-1. Weather Map 
-2. Malware Samples 
-3. Threat Sharing 
-4. Threat Repository Storage and Query
-5. Share and store
 
 ### QoS Requirements
 1. Share and forget (emit)
