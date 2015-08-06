@@ -5,7 +5,7 @@ This use case is where an organization (e.g., ISAC/ISAO) builds a dashboard to l
 
 As a nominal illustration, consider a list of "bad" IP addresses that also have geolocation information, stored in a database. This information is displayed on a map, showing the "weather".
 
-### Weather Map (Inward)
+### Weather Map (Inward Facing)
 This use case is where an organization (e.g., ISAC/ISAO) builds a dashboard to look "inward" at member organizations and their threat levels. For instance, each ISAC/ISAO member could regularly report an alert level (nominally, Red, Yellow, or Green) and the ISAC/ISAO could put those alert levels on a map.
 
 ### Malware Sample Sharing
