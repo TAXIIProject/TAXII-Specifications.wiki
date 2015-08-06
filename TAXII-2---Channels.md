@@ -1,0 +1,2 @@
+# Overview
+This page contains information related to a possible path forward for TAXII 2.0. Broadly, the potential path forward is to replace many existing TAXII concepts with a "Channel" concept. As a result, this page is titled "TAXII 2 - Channels". The pages linked from this page explore various aspects of what a Channel-based TAXII 2.0 might look like.
