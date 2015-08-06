@@ -21,6 +21,7 @@ This page contains requirements for a TAXII 2.0 release. Please note that these 
  1. 50,000+ TAXII Clients
  2. 100 Million Messages per day
 10. Prioritize and support Use Cases
+11. Security
 
 ### Authentication and Authorization Requirements
 1. Defined authentication
