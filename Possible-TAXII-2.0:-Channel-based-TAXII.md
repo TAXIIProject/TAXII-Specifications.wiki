@@ -3,4 +3,5 @@ This page contains information related to a possible path forward for TAXII 2.0.
 * [Concept Overview] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Concept-Overview)
 * [Requirements](https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Requirements)
 * [Use Cases] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Use-Cases)
+* [Open Questions] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Use-Cases)
 * [Prototypes] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Prototypes)
