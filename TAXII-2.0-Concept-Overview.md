@@ -1,10 +1,10 @@
 This page contains the conceptual overview of the Channel-based TAXII 2.0 proposal. Please note that the information on this page is a work in progress and may change over time.
 
 ### Channels
-Channels are the core design concept of this proposal. A "Channel" is a communication mechanism (e.g., (many-to-many, point-to-point) that transmits messages from producers to consumers. Channels have the following properties:
+Channels are the core design concept of this proposal. A "Channel" is a communication mechanism (e.g., many-to-many, point-to-point) that transmits messages from producers to consumers. Channels have the following properties:
 
 * Channels are many-to-many broadcasts
-* Channels have a name and a set of message that are allowed on them.
+* Channels have a name and a set of messages that are allowed on them.
  * For instance, an "Indicator" channel might permit only "Indicator" messages and "Sighting" messages.
 * Clients publish messages to a channel. These clients are producers.
 * Clients consume messages from a channel. These clients are consumers.
