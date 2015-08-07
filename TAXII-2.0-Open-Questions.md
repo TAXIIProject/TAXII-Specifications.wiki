@@ -1,6 +1,8 @@
 There aren't any open questions yet. Please feel free to add your own!
 
 ### Should we allow a group concept?
+**- Terry MacDonald**
+
 In many trust-groups today, threat intel is shared through mailing-list infrastructure. Within each trust group, there are often multiple subgroups dedicated to a particular type of threat intel, each with its own dedicated mailing list. People who are allowed into the trust group gain access to some or all of the groups mailinglists, and therefore the threat intel contained within them.
 
 It strikes me that the channel concept at present is tied to a single TAXII server instance, and that there is no concept of a group. That is to say that a TAXII server just contains a list of channels that others can join, but with no hierarchy within that list. It's missing the concept of a 'group'. 
