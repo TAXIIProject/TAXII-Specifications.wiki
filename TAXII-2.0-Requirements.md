@@ -52,19 +52,27 @@ In TAXII 2.0, a Message Handler is envisioned as a process that performs logic o
 ### Channels
 1. Defined standard channels
 2. Short lived channels (Which use cases need this?)
+ 1. Response to specific incidents e.g. localised malware outbreaks within a country or industry
 3. Custom private channels
- 1.  Support invites to private channels
+ 1.  Support invites to private channels (channel hidden until sent an invite)
 4. Custom public channels
-5. Directory of available channels (Application Level Discovery)
+5. Directory of publicly available channels (Application Level Discovery)
 6. Channel Groups
  1.  Delegated authority of multi-user authority for the group
  2.  Allow setup and tear down by admin(s)
+ 3.  Allow authorization approval to be sent through TAXII
+ 4.  Allow Group Administrator to approve access to all channels in the group at once
 
 ### Other Requirements (TODO: Try and categorize these further)
 1. Specification should allow compliance as only a Producer or only as a Consumer
+ 1. What about anonymous producers who wish to 'hide' behind another producer's namespace? Will this allow for that?
 2. Negotiation mechanism, (ex. HTTP, SMTP)
 3. Information Source Integrity
  1. "Blame shifting" on stuff inside the network, why the firewall blocked something
+ 2. Ability for consumer to check directly with source for confirmation of authenticity (non-repudiation?)
+ 3. Ability for consumer to request latest version of object directly from the information source (even if it came from somewhere else) (still up to original producer to share or not)
+ 4. Ability for consumer who only has ID of object from to request for full object directly from the information source
+
 
 ### Ideas for consideration
 1. Defined message per use case
