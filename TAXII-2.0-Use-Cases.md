@@ -21,3 +21,24 @@ Think VirusTotal. People want to submit artifacts (malware, etc) and receive ana
 
 * Query by ID
 * Other queries?
+
+### Rogue TAXII Server
+In this Use Case a rogue TAXII Server is spewing out incorrect data in an attempt to convince other organizations that certain relationships do not exist when in truth they do. Think of this as counterintelligence. 
+
+TAXII needs a way for consumers to crowdsource how truthful a suggested relationship is. Each TAXII server representing a namespace needs a way to share how much they trust information from another namespace, so that a consumer can crowdsource how trustworthy they believe a source is. 
+
+TAXII also needs a way of sending upvotes and downvotes for relationships, and also for information sources, so that over time consumers can determine which namespaces are the ones worth trusting, and can ignore the ones that talk 'untruths'.
+
+### Hypothesized relationships
+In this Use Case a specialist threat intelligence team are tracking a particular threat group (HorseCatX). They have an inkling that there is a relationship between HorseCatX and DogFoodY, another group discovered by another Threat Intel company. TAXII needs to support the ability for a hypothesis to be sent out to others and for people to understand it is not validated data. It is a guess. There also needs to be a way of getting answers back to the producer so that they can adjust their own hypothesis and either adjust it, or confirm it.
+
+### Government wants to share intel but no-one to know it was them
+In this Use Case a government organization wants to tell the world what it discovered, but doesn't want the real source of the information to be known. TAXII needs to support a method for that government to distribute the information while hiding the original information source. 
+
+This can be done by the use of NAT (Namespace Address Translation :) ). The governmental agency then can pipe its information through one or more other distribution groups, who can 'republish' the information under their own namespace. Each republisher would need to maintain a translation table of real GUID and translated GUID, as this would allow the government to receive sightings back to them without the other channel subscribers realising that the government organization was involved.
+
+### Trust that the information purporting to come from an organization actually came from that organization
+A lot of the use cases above also hinge on the ability of TAXII to establish that information purporting to come from a namespace really did come from that namespace. We need to be able to unequivocally state that threat intel really did come from a particular source. This becomes extremely important when information may have traversed 3 or 4 different TAXII servers on its way from the producer to the consumer. Any in-between TAXII server may man-in-the-middle the connection, and may attempt to modify the contents of that object. TAXII needs to resist such attacks.
+
+### External visibility of restricted content
+In many instances threat intelligence is restricted to a minimal set of recipients. At while it is possible to secure TAXII using encryption, TAXII needs to require it. When traffic is being sent across multiple hops, there is no potential guarantee that each hop has encrypted their link. TAXII should require encryption in line with current trends (just like HTTP/2 are contemplating).
