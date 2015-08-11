@@ -32,6 +32,10 @@ As a nominal illustration, consider a list of "bad" IP addresses that also have 
 ### Malware Sample Sharing
 Organizations today share malware samples back and forth.
 
+
+### Device Sharing / Producing
+Devices on a network or in the cloud, may want to generate and share "emit" observables / indicators in mass, but do not have the ability nor the desire to store them for later query.  Think of a layer 7 firewall or proxy that see something and wants to let other security devices in the network know about it. Or think of a cloud based sandbox that is hooked up to a honeynet and wants to send out 1 million hashes a day of things it found that were bad.
+
 ### Threat Sharing
 This is akin to the STIX document exchanges that are seen today in the TAXII 1.x series.
 
