@@ -6,3 +6,10 @@ This page contains information related to a possible path forward for TAXII 2.0.
 * [Formats and Protocols] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Formats-and-Protocols)
 * [Open Questions] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Open-Questions)
 * [Prototypes] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Prototypes)
+
+### A note on editing
+If you'd like to edit some content on one of these pages, please feel free! There are two guidelines that you should follow:
+
+1. Feel free to add as much as you want
+2. Only delete content that you are 100% sure can be deleted. Marking text for deletion (~~using strikethrough~~) is a reasonable alternative to deletion.
+ 1. If you just wrote something and want to wordsmith, you can delete things =) This rule is primarily for content that's been around for a little while or written by somebody else.
