@@ -17,3 +17,4 @@ This page contains the list of candidate protocols and formats for TAXII 2.0. Pl
 * JSON
 * ProtoBuf
 * XML
+* Avro
