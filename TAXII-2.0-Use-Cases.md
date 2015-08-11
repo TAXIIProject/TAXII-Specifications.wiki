@@ -1,12 +1,33 @@
 This page lists use cases for TAXII 2.0. Please note that these use cases have not been prioritized by the OASIS CTI TAXII SC. These all need to be fleshed out more.
 
+### Weather Map (Inward Facing)
+*Note: Please feel free to use this as a template for other use cases*
+
+**Description**: An organization (e.g., ISAC/ISAO) builds a dashboard to look "inward" at member organizations and their threat levels. For instance, each ISAC/ISAO member could regularly report an alert level (nominally, Red, Yellow, or Green) and the ISAC/ISAO could put those alert levels on a map.
+
+**Roles/Goals**:
+* Role: ISAC/ISAO
+ * Goal: Maintain a dashboard of member organization threat levels
+* Role: ISAC/ISAO Member Organization
+ * Goal: Regularly send threat-level information to an ISAC/ISAO
+
+**Preconditions:**
+
+1. Some ISAC/ISAO exists and has a TAXII Server
+2. One or more organizations want to submit "Threat Level" information
+
+**Main Success Scenario**:
+
+1. Member organization has a change in threat level
+2. Member organization publishes this change on an appropriate channel
+3. ISAC/ISAO is listening on the appropriate channel and receives the message
+4. ISAC/ISAO updates the database powering their dashboard
+5. Things update on the dashboard, and people are happy.
+
 ### Weather Map (Outward Facing)
 This use case is where an organization (e.g., ISAC/ISAO) builds a dashboard to look "outward" at threats that might exist in the landscape.
 
 As a nominal illustration, consider a list of "bad" IP addresses that also have geolocation information, stored in a database. This information is displayed on a map, showing the "weather".
-
-### Weather Map (Inward Facing)
-This use case is where an organization (e.g., ISAC/ISAO) builds a dashboard to look "inward" at member organizations and their threat levels. For instance, each ISAC/ISAO member could regularly report an alert level (nominally, Red, Yellow, or Green) and the ISAC/ISAO could put those alert levels on a map.
 
 ### Malware Sample Sharing
 Organizations today share malware samples back and forth.
