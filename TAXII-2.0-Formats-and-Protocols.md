@@ -1,5 +1,5 @@
 
-This page contains the list of protocols and formats for TAXII 2.0. Please feel free to add your own suggestion!
+This page contains the list of candidate protocols and formats for TAXII 2.0. Please feel free to add your own suggestion!
 
 ### Candidate Protocols (and near-protocols)
 
