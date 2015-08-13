@@ -67,3 +67,6 @@ A lot of the use cases above also hinge on the ability of TAXII to establish tha
 
 ### External visibility of restricted content
 In many instances threat intelligence is restricted to a minimal set of recipients. At while it is possible to secure TAXII using encryption, TAXII needs to require it. When traffic is being sent across multiple hops, there is no potential guarantee that each hop has encrypted their link. TAXII should require encryption in line with current trends (just like HTTP/2 are contemplating).
+
+### Victim Notification
+Sometimes a research/analysis organization will learn that another company has been compromised. Today, there is no standardized way for one company to contact another "out of the blue". This should be investigated as a possible TAXII use case.
