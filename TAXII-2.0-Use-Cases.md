@@ -43,9 +43,7 @@ This is akin to the STIX document exchanges that are seen today in the TAXII 1.x
 Think VirusTotal. People want to submit artifacts (malware, etc) and receive analysis results. 
 
 ### Query (and Threat Storage?)
-
-* Query by ID
-* Other queries?
+Query is a large enough subset of use cases that it is discussed [separately.](https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Use-Cases-Query)
 
 ### Rogue TAXII Server
 In this Use Case a rogue TAXII Server is spewing out incorrect data in an attempt to convince other organizations that certain relationships do not exist when in truth they do. Think of this as counterintelligence. 
