@@ -3,7 +3,7 @@
 * No protocol version negotiation support. Related: [#70](https://github.com/TAXIIProject/TAXII-Specifications/issues/70)
 
 ## Poll Service
-* It is impossible for a client to limit response size in any way:
+* It is impossible for a client to limit response size in any way (related: [#17](https://github.com/TAXIIProject/TAXII-Specifications/issues/17)):
     * No offset/limit support
     * COUNT_ONLY support is optional
     * No first timestamp/last timestamp information per Collection
