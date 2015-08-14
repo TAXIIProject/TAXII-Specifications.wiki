@@ -1,6 +1,12 @@
 ## Generic
 * No automatic initial endpoint discovery (if client doesn't know Discovery Service URL, he has no predefined way of finding it out). Related: [#58](https://github.com/TAXIIProject/TAXII-Specifications/issues/58)
+ * AKA - No network-level discovery
 * No protocol version negotiation support. Related: [#70](https://github.com/TAXIIProject/TAXII-Specifications/issues/70)
+* Too much optionality
+* Lack of single architecture - TAXII was designed to support multiple architectures
+* No defined authentication
+* Unnecessary network traffic
+* Messages are too big
 
 ## Poll Service
 * It is impossible for a client to limit response size in any way (related: [#17](https://github.com/TAXIIProject/TAXII-Specifications/issues/17)):
