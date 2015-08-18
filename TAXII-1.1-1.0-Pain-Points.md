@@ -9,6 +9,7 @@
  * Without Authentication you can't do things like only return a subset of services in a discovery response based on what the authenticated user has access to (IE admin can see all but jsmith can only see these 3 services)
 * Unnecessary network traffic
 * Messages are too big
+* XML
 
 
 ## Poll Service
