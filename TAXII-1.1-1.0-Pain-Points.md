@@ -5,6 +5,8 @@
 * Too much optionality
 * Lack of single architecture - TAXII was designed to support multiple architectures
 * No defined authentication
+* * Authentication is the key to the "circles of trust" that TAXII promises and required for the underlining trust model sharing information is built on
+* * Without Authentication you can't do things like only return a subset of responses in a discovery response based on what the authenticated user has access to (IE admin can see all but jsmith can only see these 3 services)
 * Unnecessary network traffic
 * Messages are too big
 
