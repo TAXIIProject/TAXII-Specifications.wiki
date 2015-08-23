@@ -68,3 +68,6 @@ In many instances threat intelligence is restricted to a minimal set of recipien
 
 ### Victim Notification
 Sometimes a research/analysis organization will learn that another company has been compromised. Today, there is no standardized way for one company to contact another "out of the blue". This should be investigated as a possible TAXII use case.
+
+### Discovery
+Let's make it easy to find content. A TAXII server should be queriable in such a way that it can disclose TAXII servers that it knows about. It should also be able to display feeds from those servers that it knows about. There should  be a method for a TAXII server to register itself, and its feeds, with another TAXII server for discovery purposes. We should give a method for TAXII servers to also provide a name, title, description, and information regarding authentication when registering with a remote server. < I am sure I am missing features here, just want to get this in before I lose the thought >
