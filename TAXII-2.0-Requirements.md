@@ -37,6 +37,7 @@ This page contains requirements for a TAXII 2.0 release. Please note that these 
  1. We should make sure we fit in nicely with the way vendor products currently communicate with other vendor products to reduce the cost of entry
  2. Having something that product managers already understand will increase adoption
 7. Ability to push information from a server to a client
+8. Protocol efficiency / minimal verbosity - The protocol needs to be able to scale to hundreds of millions of documents and/or indicators on both request and response, which implies that an effort is made to reduce or eliminate any unnecessary protocol chatter and overhead. 
 
 ### Authentication and Authorization Requirements
 1. Defined authentication
