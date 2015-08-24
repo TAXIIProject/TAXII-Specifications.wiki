@@ -10,6 +10,7 @@ This page contains the list of candidate protocols and formats for TAXII 2.0. Pl
 * MQTT
 * STOMP
 * Web Sockets
+ * Including things like MQTT/WebSocket and STOMP/WebSocket.
 * ZeroMQ
 
 ### Candidate Formats
