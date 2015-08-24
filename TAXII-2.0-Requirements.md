@@ -23,6 +23,18 @@ This page contains requirements for a TAXII 2.0 release. Please note that these 
 10. Prioritize and support Use Cases
 11. Security
 
+### Protocol Requirements
+1. Minimal changes to existing firewall deployments
+ 1. If everyone and their brother has to add a firewall rule to let TAXII traffic through, that's a bad thing.
+2. Robust ecosystem of TAXII Server platforms
+ 1. Picking a protocol should not have the effect of also picking a particular broker/server.
+ 2. Proxy measurement could be number of tagged questions on SO (e.g., http://stackoverflow.com/questions/tagged/http)
+3. Ubiquitous, well supported client libraries.
+4. Well understood by the software development community
+ 1. If most developers have to learn a new protocol just to do TAXII, that's a bad thing
+5. Supportable in cloud infrastructures
+6. Integration within existing vendor communication channels
+
 ### Authentication and Authorization Requirements
 1. Defined authentication
 2. Extension point for multi-factor authentication
