@@ -34,6 +34,8 @@ This page contains requirements for a TAXII 2.0 release. Please note that these 
  1. If most developers have to learn a new protocol just to do TAXII, that's a bad thing
 5. Supportable in cloud infrastructures
 6. Integration within existing vendor communication channels
+ 1. We should make sure we fit in nicely with the way vendor products currently communicate with other vendor products to reduce the cost of entry
+ 2. Having something that product managers already understand will increase adoption
 7. Ability to push information from a server to a client
 
 ### Authentication and Authorization Requirements
