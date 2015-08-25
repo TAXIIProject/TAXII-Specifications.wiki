@@ -31,6 +31,9 @@ This is an example workflow meant to illustrate the channel concept. This does n
 ### Protocol/Format Agnostic (For now)
 For now, the Channel-based TAXII 2.0 concept is ignoring Protocol and Format discussions. The capabilities and features of any TAXII 2.0 should be designed independently of any features and/or limitations within a potential underlying protocol and/or format. There will be trade-offs and compromises made no matter what protocol and format are chosen, but these should be decided "near the end". That is, when the design of TAXII 2.0 is complete and all that remains is to pick a protocol/format and implement the TAXII 2.0 design in a particular protocol/format.
 
+### What parts of this discussion can evolve separately?
+The idea is that the channel concept and the ways to access channels (i.e., the protocol) would be defined in TAXII 2.0. What channels exist and what messages are permitted on them would evolve separately. The idea would be to nail down a small set of channels for TAXII 2.0, and then add channels as necessary in TAXII 2.x releases. The idea would be to not touch the channel concept or underlying protocol after TAXII 2.0.
+
 ### Asynchronous Communications
 In the Channel-based proposal, message delivery is asynchronous at the application level. An application that sends a message does not wait for an application-level response (however, there may be underlying protocol-level responses). This enables certain interesting features:
 
