@@ -22,6 +22,7 @@ This page contains requirements for a TAXII 2.0 release. Please note that these 
  2. 100 Million Messages per day
 10. Prioritize and support Use Cases
 11. Security
+ 1. Need ability to segment traffic off in to containers or groups to allow easier restrictions
 
 ### Protocol Requirements
 1. Minimal changes to existing firewall deployments
