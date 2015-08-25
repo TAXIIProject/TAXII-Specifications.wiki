@@ -2,11 +2,15 @@ TAXII 1.0 and 1.1 were designed to be very flexible. Now, as a community, we kno
 
 Generic changes:
 
-- Services are purely semantic concepts. Services are not required to have own endpoint in TAXII 1.1, so this will be the next logical step.
+- Services are purely semantic concepts. Services are not required to have own endpoint in TAXII 1.1, so this will be the next logical step. Services are just families of message types.
 
-- 4 services types are: Discovery service, Inbox service, Poll service, Event service and Auth service
-Collection Management Service features are partially integrated into Poll service. Subscription management service is removed.
-(responsibility to keep state is moved to a client, so subscription model is not supported)
+- 5 services types are:
+    - Discovery service
+    - Inbox service
+    - Poll service
+    - Event service
+    - Auth service
+Collection Management Service features are partially integrated into Poll service. Subscription management service is removed. (responsibility to keep state is moved to a client, so subscription model is not supported)
 
 - All services are optional and there can be only one service of a specific type. Server host may decide to support Inbox and Poll service and it can't have 2 Poll services.
 (current support for multiple services of the same type has no significant benefits while makes integration difficult)
@@ -24,11 +28,11 @@ Discovery Service
 
 Poll service:
 -  Supports 2 message types: info and query.
-	- Info request returns collections with their properties - name, last/first timestamp, volume, content types, etc. (can be used to cheaply fetch collection state) 
-	- Query request supports parameters (offset, limit, start, end) and optional content query (gives a power to limit response size to a client) 
+    - Info request returns collections with their properties - name, last/first timestamp, volume, content types, etc. (can be used to cheaply fetch collection state) 
+    - Query request supports parameters (offset, limit, start, end) and optional content query (gives a power to limit response size to a client) 
 - Content query:
-	- support is optional. Server may decide not to look into content receives/serves. Implementation of a specific query format is up to a server. 
-	- exact content query formats are outside of this spec and may be defined in a complimentary spec. We might think of a basic "required" query formats that are non-intrusionary, like hash based or signature based filtering.
+    - support is optional. Server may decide not to look into content receives/serves. Implementation of a specific query format is up to a server. 
+    - exact content query formats are outside of this spec and may be defined in a complimentary spec. We might think of a basic "required" query formats that are non-intrusionary, like hash based or signature based filtering.
 - service is required to support "count only" requests (allows client to easily get a content block count for a specific query, greatly simplifies integration)
 - no active push - only poll model is supported by this service.
 - content binding subtypes are removed from the spec (confusing and rarely used)
