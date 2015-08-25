@@ -1,4 +1,7 @@
-**Information related to the Channel-based proposal for TAXII 2.0 is [here](https://github.com/TAXIIProject/TAXII-Specifications/wiki/Possible-TAXII-2.0:-Channel-based-TAXII)**
+* **Information related to the Channel-based proposal for TAXII 2.0 is [here](https://github.com/TAXIIProject/TAXII-Specifications/wiki/Possible-TAXII-2.0:-Channel-based-TAXII)**
+* **Information related to the Incremental Improvement proposal for TAXII is [here](https://github.com/TAXIIProject/TAXII-Specifications/wiki/Possible-TAXII-:-Incremental-Improvement)**
+
+***
 
 Welcome to the TAXII-Specifications wiki! These pages are used to document the current thinking around TAXII, as well as potential paths forward for TAXII. This goal is for the topics and content on this page to be largely contributed by TAXII community members. Please use the TAXII Discussion List to coordinate topics/content on this wiki,
 
