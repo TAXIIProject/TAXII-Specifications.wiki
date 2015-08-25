@@ -1,0 +1,3 @@
+This page contains information related to a possible path forward for TAXII. Broadly, the potential path forward is to simplify and iteratively improve existing TAXII concepts. The pages linked from this page explore various aspects of what a simplified, incremental improvement to TAXII might look like.
+
+* [Concept Overview] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/Incremental-Improvement-Concept-Overview)
