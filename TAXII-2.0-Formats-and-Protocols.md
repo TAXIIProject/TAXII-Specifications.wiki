@@ -19,3 +19,8 @@ This page contains the list of candidate protocols and formats for TAXII 2.0. Pl
 * [ProtoBuf](https://developers.google.com/protocol-buffers/?hl=en)
 * [XML](http://www.w3.org/XML/)
 * [Avro](https://avro.apache.org/docs/current/)
+
+### Security and Authentication
+
+* [Simple Authentication and Security Layer (SASL)](http://tools.ietf.org/html/rfc4422)
+* [OAuth](http://oauth.net)
