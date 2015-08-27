@@ -6,7 +6,7 @@ This page contains the list of candidate protocols and formats for TAXII 2.0. Pl
 * AMQP 1.0
 * AMQP 0.91
 * HTTP
- * Various sub-options (Long Polling, REST)
+ * Various sub-options (Long Polling, REST, BOSH[http://xmpp.org/extensions/xep-0124.html])
 * MQTT
 * STOMP
 * Web Sockets
