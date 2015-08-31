@@ -24,14 +24,63 @@ This page lists use cases for TAXII 2.0. Please note that these use cases have n
 4. ISAC/ISAO updates the database powering their dashboard
 5. Things update on the dashboard, and people are happy.
 
-### Weather Map (Outward Facing)
-This use case is where an organization (e.g., ISAC/ISAO) builds a dashboard to look "outward" at threats that might exist in the landscape.
+**Open Questions**
+None known at this time.
 
-As a nominal illustration, consider a list of "bad" IP addresses that also have geolocation information, stored in a database. This information is displayed on a map, showing the "weather".
+### Weather Map (Outward Facing)
+
+**Description**: An organization (e.g., ISAC/ISAO) has a dashboard to look "outward" at threats that might exist in cyberspace. As a nominal illustration, consider a list of "bad" IP addresses that also have geolocation information, stored in a database. This information is displayed on a map, showing the "weather".
+
+**Roles/Goals**:
+* Role: ISAC/ISAO
+ * Goal: Maintain a dashboard of outward-looking (aka adversary focused) threat information
+* Role: ISAC/ISAO Member Organization
+ * Goal: Submit threat information (TODO: WHY?? Contractual requirements?)
+
+**Preconditions:**
+
+1. Some ISAC/ISAO exists and has a TAXII Server
+2. One or more organizations want to submit threat information for IPs/etc.
+
+**Main Success Scenario**:
+
+1. Member organization identifies that an observable (e.g., IP) is "malicious" (or not)
+2. Member organization publishes this information on an appropriate channel
+3. ISAC/ISAO is listening on the appropriate channel and receives the message
+4. ISAC/ISAO updates the database powering their dashboard
+5. Things update on the dashboard, and people are happy.
+
+**Open Questions**:
+
+1. Why would an organization spend time submitting threat information to another organization?
+2. Can/Should this scope be reduced? "Threat information" is pretty broad - does this use case only care about IPs, or is it broader?
 
 ### Malware Sample Sharing
-Organizations today share malware samples back and forth.
+**Description**: One organization wants to share malware samples with other partner organizations. This use case does not address sharing of analysis information - merely sending of malicious samples.
 
+**Roles/Goals**:
+* Role: Sending Partner
+ * Goal: Send a piece of malware to a partner organizations
+* Role: Receiving Partner
+ * Goal: Receive a piece of malware from a partner organization
+
+**Preconditions:**
+
+1. Sending and Receiving partner have access to the same group on the same TAXII Server
+2. An organization wants to send a malware sample
+3. An organization wants to receive a malware sample
+
+**Main Success Scenario**:
+
+1. Sending partner identifies some malware
+2. Sending partner packages malware in a "safe" manner
+3. Sending partner publishes the package on a TAXII Server
+4. Receiving partner consumes the package from a TAXII Server
+5. Receiving partner unpackages malware
+6. Receiving partner adds malware to some analysis repository
+
+**Open Questions**
+None known at this time.
 
 ### Device Sharing / Producing
 Devices on a network or in the cloud, may want to generate and share "emit" observables / indicators in mass, but do not have the ability nor the desire to store them for later query.  Think of a layer 7 firewall or proxy that see something and wants to let other security devices in the network know about it. Or think of a cloud based sandbox that is hooked up to a honeynet and wants to send out 1 million hashes a day of things it found that were bad.
@@ -40,7 +89,30 @@ Devices on a network or in the cloud, may want to generate and share "emit" obse
 This is akin to the STIX document exchanges that are seen today in the TAXII 1.x series.
 
 ### Analysis Requests/Responses
-Think VirusTotal. People want to submit artifacts (malware, etc) and receive analysis results. 
+**Description**: A company provides threat (e.g., malware) analysis as a service (e.g., VirusTotal). This service might be free or paid.
+
+**Roles/Goals**:
+* Role: Analysis Provider
+ * Goal: Provide analysis on-request to customers in an efficient manner
+* Role: Analysis Requester (e.g., customer)
+ * Goal: Regularly send threat-level information to an ISAC/ISAO
+
+**Preconditions:**
+Any?
+
+**Main Success Scenario**:
+
+1. An organization - the analysis requester - discovers an observable (e.g., file) and would like it analyzed.
+2. The organization submits the observable for analysis
+3. The analysis provider analyzes the observable and creates analysis
+4. The analysis provider makes the analysis available to the analysis requester
+5. Optionally, the analysis provider might choose to broadcast this analysis to all customers
+6. Optionally, the analysis provider might choose to allow other customers to query this result later on (HOW?)
+
+**Open Questions**
+
+1. How do we define what "results" are? In the wild, analysis providers have different formats and quantity of information (I think - can this be substantiated?).
+2. How would queries be performed? 
 
 ### Query (and Threat Storage?)
 Query is a large enough subset of use cases that it is discussed [separately.](https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Use-Cases-Query)
@@ -71,3 +143,10 @@ Sometimes a research/analysis organization will learn that another company has b
 
 ### Discovery
 Let's make it easy to find content. A TAXII server should be queriable in such a way that it can disclose TAXII servers that it knows about. It should also be able to display feeds from those servers that it knows about. There should  be a method for a TAXII server to register itself, and its feeds, with another TAXII server for discovery purposes. We should give a method for TAXII servers to also provide a name, title, description, and information regarding authentication when registering with a remote server. < I am sure I am missing features here, just want to get this in before I lose the thought >
+
+
+### Create a Group
+Create a group on a TAXII Server and invite others
+
+### Create a Channel
+Create a channel on a TAXII Server and invite others
