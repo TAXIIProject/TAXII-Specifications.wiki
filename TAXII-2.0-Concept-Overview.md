@@ -1,7 +1,7 @@
 This page contains the conceptual overview of the Channel-based TAXII 2.0 proposal. Please note that the information on this page is a work in progress and may change over time.
 
 ### Channels
-Channels are the core design concept of this proposal. A "Channel" is a communication mechanism (e.g., many-to-many, point-to-point) that transmits messages from producers to consumers. Channels have the following properties:
+Channels are the core design concept of this proposal. A "Channel" is a communication mechanism that transmits messages from producers to consumers. Channels have the following properties:
 
 * Channels are many-to-many broadcasts
 * Channels have a name and a set of messages that are allowed on them.
@@ -13,7 +13,7 @@ Channels are the core design concept of this proposal. A "Channel" is a communic
 * Servers maintain channels and delivery
  * All TAXII Servers always have a pre-defined set of Channels
  * Custom channels serve as an extension point
-* Servers maintain authentication and subscription
+* Servers maintain authentication and subscriptions
 * Channels have zero to many "Message Handlers" that can perform validation, rewrite, policy, and other capabilities before a message is accepted to a channel.
 * TAXII Servers are "dumb plumbing"
 
