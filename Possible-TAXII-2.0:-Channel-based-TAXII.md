@@ -2,11 +2,11 @@ This page contains information related to a possible path forward for TAXII 2.0.
 
 * [Concept Overview] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Concept-Overview)
 * [Prototypes] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Prototypes)
+* [Open Questions] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Open-Questions)
 * ~~[TAXII 1.1/1.0 Pain Points] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-1.1-1.0-Pain-Points)~~
 * ~~[Requirements](https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Requirements)~~
 * ~~[Use Cases] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Use-Cases)~~
 * ~~[Formats and Protocols] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Formats-and-Protocols)~~
-* ~~[Open Questions] (https://github.com/TAXIIProject/TAXII-Specifications/wiki/TAXII-2.0-Open-Questions)~~
 
 (Struckthrough content can be found here: http://taxiiproject.github.io/taxii2/)
 
