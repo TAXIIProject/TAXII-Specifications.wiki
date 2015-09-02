@@ -79,6 +79,7 @@ In TAXII 2.0, a Message Handler is envisioned as a process that performs logic o
  2.  Allow setup and tear down by admin(s)
  3.  Allow authorization approval to be sent through TAXII
  4.  Allow Group Administrator to approve access to all channels in the group at once
+7. Unidirectional channels (e.g., a vendor exposing their information via TAXII)
 
 ### Other Requirements (TODO: Try and categorize these further)
 1. Specification should allow compliance as only a Producer or only as a Consumer
