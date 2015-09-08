@@ -3,9 +3,10 @@ This page lists use cases for TAXII 2.0. Please note that these use cases have n
 ## Use Cases
 1. Threat Feed (private and one way)
 2. Threat Analysis and Enrichment (private and two way)
-3. Malware Sample Sharing
-4. Weather Map - Inward Facing
-5. Weather Map - Outward Facing
+3. Threat Sharing Public
+4. Malware Sample Sharing
+5. Weather Map - Inward Facing
+6. Weather Map - Outward Facing
 
 ### Threat Feed (private and one way)
 **Description**: An organization wants to produce and sell their threat intelligence feeds.  They have an internal process that finds, vets, and creates threat intelligence and stores it someone in their systems.  It may or may not be stored in STIX format. They want the ability to publish this threat intelligence to paid subscribers. Subscribers for this feed will NEVER we allowed to contribute back or provide data-enrichments or sightings of the data.  This is a one-way feed. Organizations will want a minimal TAXII interface to allow them to easily integrate TAXII in to their existing infrastructure. Further, this organization may share this same threat data in forms other than STIX and TAXII.
@@ -13,7 +14,7 @@ This page lists use cases for TAXII 2.0. Please note that these use cases have n
 ### Threat Analysis and Enrichment (private and two way)
 **Description**: An organization wants to produce and distribute their threat intelligence to a closed eco-system and allow that eco-system to comment, data-enrich, add sightings, add relationships, etc to that threat intelligence.  This can be as big as an ISAC or as small as a group of threat researchers inside a company. 
 
-### Threat Sharing Public (public)
+### Threat Sharing Public
 **Description**: An organization wants to share its threat data to the general public.  This threat data may need to be anonymized.  The users will want to gain access to this threat data so they can use it in their own analysis systems.  
  
 ### Malware Sample Sharing
