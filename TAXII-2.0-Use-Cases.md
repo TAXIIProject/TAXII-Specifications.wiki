@@ -1,5 +1,46 @@
 This page lists use cases for TAXII 2.0. Please note that these use cases have not been prioritized by the OASIS CTI TAXII SC. These all need to be fleshed out more.
 
+## Use Cases
+1. Threat Feed (private and one way)
+2. Threat Analysis and Enrichment (private and two way)
+3. Malware Sample Sharing
+4. Weather Map - Inward Facing
+5. Weather Map - Outward Facing
+
+### Threat Feed (private and one way)
+** Description **: An organization wants to produce and sell their threat intelligence feeds.  They have an internal process that finds, vets, and creates threat intelligence and stores it someone in their systems.  It may or may not be stored in STIX format. They want the ability to publish this threat intelligence to paid subscribers. Subscribers for this feed will NEVER we allowed to contribute back or provide data-enrichments or sightings of the data.  This is a one-way feed. Organizations will want a minimal TAXII interface to allow them to easily integrate TAXII in to their existing infrastructure. Further, this organization may share this same threat data in forms other than STIX and TAXII.
+
+### Threat Analysis and Enrichment (private and two way)
+** Description **: An organization wants to produce and distribute their threat intelligence to a closed eco-system and allow that eco-system to comment, data-enrich, add sightings, add relationships, etc to that threat intelligence.  This can be as big as an ISAC or as small as a group of threat researchers inside a company. 
+
+### Malware Sample Sharing
+**Description**: One organization wants to share malware samples with other partner organizations. This use case does not address sharing of analysis information - merely sending of malicious samples.
+
+**Roles/Goals**:
+* Role: Sending Partner
+ * Goal: Send a piece of malware to a partner organizations
+* Role: Receiving Partner
+ * Goal: Receive a piece of malware from a partner organization
+
+**Preconditions:**
+
+1. Sending and Receiving partner have access to the same group on the same TAXII Server
+2. An organization wants to send a malware sample
+3. An organization wants to receive a malware sample
+
+**Main Success Scenario**:
+
+1. Sending partner identifies some malware
+2. Sending partner packages malware in a "safe" manner
+3. Sending partner publishes the package on a TAXII Server
+4. Receiving partner consumes the package from a TAXII Server
+5. Receiving partner unpackages malware
+6. Receiving partner adds malware to some analysis repository
+
+**Open Questions**
+None known at this time.
+
+
 ### Weather Map (Inward Facing)
 *Note: Please feel free to use this as a template for other use cases*
 
@@ -55,38 +96,10 @@ None known at this time.
 1. Why would an organization spend time submitting threat information to another organization?
 2. Can/Should this scope be reduced? "Threat information" is pretty broad - does this use case only care about IPs, or is it broader?
 
-### Malware Sample Sharing
-**Description**: One organization wants to share malware samples with other partner organizations. This use case does not address sharing of analysis information - merely sending of malicious samples.
 
-**Roles/Goals**:
-* Role: Sending Partner
- * Goal: Send a piece of malware to a partner organizations
-* Role: Receiving Partner
- * Goal: Receive a piece of malware from a partner organization
-
-**Preconditions:**
-
-1. Sending and Receiving partner have access to the same group on the same TAXII Server
-2. An organization wants to send a malware sample
-3. An organization wants to receive a malware sample
-
-**Main Success Scenario**:
-
-1. Sending partner identifies some malware
-2. Sending partner packages malware in a "safe" manner
-3. Sending partner publishes the package on a TAXII Server
-4. Receiving partner consumes the package from a TAXII Server
-5. Receiving partner unpackages malware
-6. Receiving partner adds malware to some analysis repository
-
-**Open Questions**
-None known at this time.
 
 ### Device Sharing / Producing
 Devices on a network or in the cloud, may want to generate and share "emit" observables / indicators in mass, but do not have the ability nor the desire to store them for later query.  Think of a layer 7 firewall or proxy that see something and wants to let other security devices in the network know about it. Or think of a cloud based sandbox that is hooked up to a honeynet and wants to send out 1 million hashes a day of things it found that were bad.
-
-### Threat Sharing
-This is akin to the STIX document exchanges that are seen today in the TAXII 1.x series.
 
 ### Analysis Requests/Responses
 **Description**: A company provides threat (e.g., malware) analysis as a service (e.g., VirusTotal). This service might be free or paid.
