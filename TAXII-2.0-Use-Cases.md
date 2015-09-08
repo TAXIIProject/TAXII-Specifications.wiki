@@ -4,9 +4,10 @@ This page lists use cases for TAXII 2.0. Please note that these use cases have n
 1. Threat Feed (private and one way)
 2. Threat Analysis and Enrichment (private and two way)
 3. Threat Sharing Public
-4. Malware Sample Sharing
-5. Weather Map - Inward Facing
-6. Weather Map - Outward Facing
+4. Threat Generation and Emitting but not Storing
+5. Malware Sample Sharing
+6. Weather Map - Inward Facing
+7. Weather Map - Outward Facing
 
 ### Threat Feed (private and one way)
 **Description**: An organization wants to produce and sell their threat intelligence feeds.  They have an internal process that finds, vets, and creates threat intelligence and stores it someone in their systems.  It may or may not be stored in STIX format. They want the ability to publish this threat intelligence to paid subscribers. Subscribers for this feed will NEVER we allowed to contribute back or provide data-enrichments or sightings of the data.  This is a one-way feed. Organizations will want a minimal TAXII interface to allow them to easily integrate TAXII in to their existing infrastructure. Further, this organization may share this same threat data in forms other than STIX and TAXII.
@@ -16,7 +17,10 @@ This page lists use cases for TAXII 2.0. Please note that these use cases have n
 
 ### Threat Sharing Public
 **Description**: An organization wants to share its threat data to the general public.  This threat data may need to be anonymized.  The users will want to gain access to this threat data so they can use it in their own analysis systems.  
- 
+
+### Threat Generation and Emitting but not Storing
+**Description**: An organization or device wants to generate threat intelligence and send it to a list of subscribers, either public or private in near-real time but has no ability or desire to store the threat intelligence for later retrieval. Another example of this would be devices on a network or in the cloud, may want to generate and share "emit" observables / indicators in mass, but do not have the ability nor the desire to store them for later query.  Think of a layer 7 firewall or proxy that see something and wants to let other security devices in the network know about it. Or think of a cloud based sandbox that is hooked up to a honeynet and wants to send out 1 million hashes a day of things it found that were bad.
+
 ### Malware Sample Sharing
 **Description**: One organization wants to share malware samples with other partner organizations. This use case does not address sharing of analysis information - merely sending of malicious samples.
 
@@ -99,11 +103,6 @@ None known at this time.
 
 1. Why would an organization spend time submitting threat information to another organization?
 2. Can/Should this scope be reduced? "Threat information" is pretty broad - does this use case only care about IPs, or is it broader?
-
-
-
-### Device Sharing / Producing
-Devices on a network or in the cloud, may want to generate and share "emit" observables / indicators in mass, but do not have the ability nor the desire to store them for later query.  Think of a layer 7 firewall or proxy that see something and wants to let other security devices in the network know about it. Or think of a cloud based sandbox that is hooked up to a honeynet and wants to send out 1 million hashes a day of things it found that were bad.
 
 ### Analysis Requests/Responses
 **Description**: A company provides threat (e.g., malware) analysis as a service (e.g., VirusTotal). This service might be free or paid.
