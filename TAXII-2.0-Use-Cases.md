@@ -13,6 +13,9 @@ This page lists use cases for TAXII 2.0. Please note that these use cases have n
 ### Threat Analysis and Enrichment (private and two way)
 **Description**: An organization wants to produce and distribute their threat intelligence to a closed eco-system and allow that eco-system to comment, data-enrich, add sightings, add relationships, etc to that threat intelligence.  This can be as big as an ISAC or as small as a group of threat researchers inside a company. 
 
+### Threat Sharing Public (public)
+**Description**: An organization wants to share its threat data to the general public.  This threat data may need to be anonymized.  The users will want to gain access to this threat data so they can use it in their own analysis systems.  
+ 
 ### Malware Sample Sharing
 **Description**: One organization wants to share malware samples with other partner organizations. This use case does not address sharing of analysis information - merely sending of malicious samples.
 
