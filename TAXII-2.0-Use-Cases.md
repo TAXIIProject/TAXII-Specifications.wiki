@@ -12,6 +12,15 @@ This page lists use cases for TAXII 2.0. Please note that these use cases have n
 ### Threat Feed (private and one way)
 **Description**: An organization wants to produce and sell their threat intelligence feeds.  They have an internal process that finds, vets, and creates threat intelligence and stores it someone in their systems.  It may or may not be stored in STIX format. They want the ability to publish this threat intelligence to paid subscribers. Subscribers for this feed will NEVER we allowed to contribute back or provide data-enrichments or sightings of the data.  This is a one-way feed. Organizations will want a minimal TAXII interface to allow them to easily integrate TAXII in to their existing infrastructure. Further, this organization may share this same threat data in forms other than STIX and TAXII.
 
+**Open Questions:**
+
+1. Are the Threat Feed (private and one way), Threat Analysis and Enrichment (private and two way), and Threat Sharing Public suitable to be combined into one Use Case w/ variations?
+
+**Examples:**
+(These probably also apply to other use cases)
+* NVD: https://nvd.nist.gov/
+* VirusTotal: https://www.virustotal.com/
+
 ### Threat Analysis and Enrichment (private and two way)
 **Description**: An organization wants to produce and distribute their threat intelligence to a closed eco-system and allow that eco-system to comment, data-enrich, add sightings, add relationships, etc to that threat intelligence.  This can be as big as an ISAC or as small as a group of threat researchers inside a company. 
 
