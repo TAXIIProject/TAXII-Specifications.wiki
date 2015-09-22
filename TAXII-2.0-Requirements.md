@@ -91,6 +91,20 @@ In TAXII 2.0, a Message Handler is envisioned as a process that performs logic o
  3. Ability for consumer to request latest version of object directly from the information source (even if it came from somewhere else) (still up to original producer to share or not)
  4. Ability for consumer who only has ID of object from to request for full object directly from the information source
 
+## SRV Requirements
+**THIS IS IMPORTANT IF WE WANT TO USE SRV RECORDS!!**
+
+1. Define a symbolic name for use in SRV records
+
+> In general, it is expected that SRV records will be used by clients
+> for applications where the relevant protocol specification indicates
+> that clients should use the SRV record. Such specification MUST
+> define the symbolic name to be used in the Service field of the SRV
+> record as described below. It also MUST include security
+> considerations. Service SRV records SHOULD NOT be used in the absence
+> of such specification.
+
+http://tools.ietf.org/html/rfc2782
 
 ### Ideas for consideration
 1. Defined message per use case
