@@ -39,6 +39,8 @@
 **Open Questions:**
 
 1. If we permit POSTing multiple messages, how are different message dispositions handled? (e.g., message 1 was accepted, message 2 was re-written, and message 3 was rejected)
+2. How is content negotiated? At the channel level, at the message level? Something else?
+ 1. MSD Opinion: Should try to leverage HTTP Content-Types/MIME Types
 
 ## Control Messages
 
