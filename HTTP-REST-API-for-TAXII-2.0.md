@@ -36,6 +36,10 @@
  * HTTP 403 - Permission denied
  * HTTP 501 - Not implemented (This is a write-only channel)
 
+**Open Questions:**
+
+1. If we permit POSTing multiple messages, how are different message dispositions handled? (e.g., message 1 was accepted, message 2 was re-written, and message 3 was rejected)
+
 ## Control Messages
 
 ### Group Create Object
@@ -52,7 +56,7 @@
 **Open questions:**
 
 1. Should it be possible to specify a list of channel_create messages in a group_create message?
-2. If we permit POSTing multiple messages, how are different message dispositions handled? (e.g., message 1 was accepted, message 2 was re-written, and message 3 was rejected)
+
 
 ### Channel Create Object
 ```python
