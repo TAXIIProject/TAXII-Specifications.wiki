@@ -41,6 +41,10 @@
 1. If we permit POSTing multiple messages, how are different message dispositions handled? (e.g., message 1 was accepted, message 2 was re-written, and message 3 was rejected)
 2. How is content negotiated? At the channel level, at the message level? Something else?
  1. MSD Opinion: Should try to leverage HTTP Content-Types/MIME Types
+3. Should there be update and destroy (PUT and DELETE)? Renaming channels could be complicated and have weird side effects given the name is in the URL, but changing permissions for existing channels might be a requirement.
+4. We should think about long polling vs. other options
+ 1. https://developer.mozilla.org/en-US/docs/Web/API/EventSource
+5. Should the REST API include mechanisms for modifying permissions, or should that be an implementation-specific thing?
 
 ## Control Messages
 
