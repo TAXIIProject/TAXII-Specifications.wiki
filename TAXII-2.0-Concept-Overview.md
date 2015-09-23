@@ -1,5 +1,27 @@
 This page contains the conceptual overview of the Channel-based TAXII 2.0 proposal. Please note that the information on this page is a work in progress and may change over time.
 
+### TAXII 2.0 Architecture
+* We are using a Publish and Subscribe model for the TAXII 2.0 architecture over an HTTP RESTful interface
+
+* TAXII Servers are plumbing for CTI between TAXII Clients
+ * TAXII Servers handle authentication, authorization, and policy based message handling (block, allow, rewrite, redirect etc.) 
+ * TAXII Servers handle TTL values for messages, channels, and clients
+
+* TAXII Clients are light weight clients that only sends or receive CTI to a channel on a TAXII Server
+ * The output from a TAXII Client is a raw CTI object such as a STIX package.
+
+* A TAXII server MAY have a special embedded TAXII client called a TAXII Router to facilitate communications with another TAXII Server
+ * An ingress or egress policy MAY be applied to all traffic between the TAXII Server channel and this embedded TAXII Router
+ * NOTE: we may want to scratch the terminology so as not to confuse people and just say that a TAXII Server can also, itself, publish and subscribe to another TAXII Server.
+
+* Each TAXII Server will have some defined out-of-the box channels that clients can publish or subscribe to
+ * A TAXII Server MAY have additional channels beyond what we define
+ * Channels MAY have ingress or egress policies
+ * Channels MAY be read-only
+ * Channels MAY require out-of-band subscription information in addition to authentication
+ * Channels MAY be auto-deleted if there are no more clients attached to it
+ * Channels MAY be exclusive, meaning on the creator can subscribe
+
 ### Channels
 Channels are the core design concept of this proposal. A "Channel" is a communication mechanism that transmits messages from producers to consumers. Channels have the following properties:
 
@@ -27,9 +49,6 @@ Here is a rough drawing illustrating the channel concept. Note that Message Hand
 This is an example workflow meant to illustrate the channel concept. This does not necessarily describe any proposed feature set for a Channel-based TAXII 2.0.
 
 <img src="https://raw.githubusercontent.com/TAXIIProject/TAXII-Specifications/master/images/notional-workflow.png" alt="Channel Concept" width="800"/>
-
-### Protocol/Format Agnostic (For now)
-For now, the Channel-based TAXII 2.0 concept is ignoring Protocol and Format discussions. The capabilities and features of any TAXII 2.0 should be designed independently of any features and/or limitations within a potential underlying protocol and/or format. There will be trade-offs and compromises made no matter what protocol and format are chosen, but these should be decided "near the end". That is, when the design of TAXII 2.0 is complete and all that remains is to pick a protocol/format and implement the TAXII 2.0 design in a particular protocol/format.
 
 ### What parts of this discussion can evolve separately?
 The idea is that the channel concept and the ways to access channels (i.e., the protocol) would be defined in TAXII 2.0. What channels exist and what messages are permitted on them would evolve separately. The idea would be to nail down a small set of channels for TAXII 2.0, and then add channels as necessary in TAXII 2.x releases. The idea would be to not touch the channel concept or underlying protocol after TAXII 2.0.
