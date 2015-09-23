@@ -45,6 +45,7 @@
 4. We should think about long polling vs. other options
  1. https://developer.mozilla.org/en-US/docs/Web/API/EventSource
 5. Should the REST API include mechanisms for modifying permissions, or should that be an implementation-specific thing?
+6. Groups. Does the current design work?
 
 ## Control Messages
 
