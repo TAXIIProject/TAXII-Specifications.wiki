@@ -7,12 +7,12 @@ This page contains the conceptual overview of the Channel-based TAXII 2.0 propos
  * TAXII Servers handle authentication, authorization, and policy based message handling (block, allow, rewrite, redirect etc.) 
  * TAXII Servers handle TTL values for messages, channels, and clients
 
-* TAXII Clients are light weight clients that only sends or receive CTI to a channel on a TAXII Server
+* TAXII Clients are light weight clients that only sends or receives CTI to a channel on a TAXII Server
  * The output from a TAXII Client is a raw CTI object such as a STIX package.
 
 * A TAXII server MAY have a special embedded TAXII client called a TAXII Router to facilitate communications with another TAXII Server
  * An ingress or egress policy MAY be applied to all traffic between the TAXII Server channel and this embedded TAXII Router
- * NOTE: we may want to scratch the terminology so as not to confuse people and just say that a TAXII Server can also, itself, publish and subscribe to another TAXII Server.
+ * NOTE: we may want to scratch the router terminology so as not to confuse people and just say that a TAXII Server can also, itself, publish and subscribe to another TAXII Server.
 
 * Each TAXII Server will have some defined out-of-the box channels that clients can publish or subscribe to
  * A TAXII Server MAY have additional channels beyond what we define
