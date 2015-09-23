@@ -23,8 +23,8 @@
  * HTTP 403 - Permission denied, you are not allowed to make new channels
  * HTTP 501 - Not implemented, this server has a fixed set of available channels
 
-* POST `<taxii message>` to `/groups/<group-name>/channels/<channel-name>/` - Add a TAXII message to the channel
- * HTTP 202 - Message accepted, message will be transmitted to the channel
+* POST `<taxii message(s)>` to `/groups/<group-name>/channels/<channel-name>/` - Add TAXII message(s) to the channel
+ * HTTP 202 - Message(s) accepted, message will be transmitted to the channel
  * HTTP 400 - Invalid request, something wrong with your message structure
  * HTTP 403 - Permission denied, you can not post to this channel
  * HTTP 501 - Not implemented (This is a read only channel)
@@ -52,6 +52,7 @@
 **Open questions:**
 
 1. Should it be possible to specify a list of channel_create messages in a group_create message?
+2. If we permit POSTing multiple messages, how are different message dispositions handled? (e.g., message 1 was accepted, message 2 was re-written, and message 3 was rejected)
 
 ### Channel Create Object
 ```python
