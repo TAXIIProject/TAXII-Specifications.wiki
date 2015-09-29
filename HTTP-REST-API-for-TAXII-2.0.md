@@ -1,35 +1,33 @@
 # HTTP REST API Documentation
 
+TAXII functionality lives at what is currently being called an `API-Base`. The `API-Base` is some valid URL (e.g., `https://subdomain.example.com:12345/optional-part/`. This forms the root of the REST API. A TAXII Server must have at least one `API-Base`, and may have multiple `API-Bases`.
+
+## DNS SRV
+We want DNS SRV records for DNS-based discovery of TAXII. DNS SRV allows, for a particular domain and service (e.g., TAXII on example.com), a host and port to be listed. The specification will need to standardize an algorithm for coming up with a well-known `API-Base` from the DNS SRV record (e.g., `https://$host:$port/well-known-value/`).
+
 ## URL Scheme
 
-`/groups/<group-name>/channels/<channel-name>/`
+* `[API-Base]/channels/<channel-name>/`
+* `[API-Base]/management/<tbd>/` (This is currently being explored)
 
-## Methods
+## API Methods
 
-* GET `/groups/` - Returns a list of available/accessible groups
-* GET `/groups/<group-name>/` - Returns information about a group, including the channels available in the group
-* GET `/groups/<group-name>/channels/` - Returns a list of channels in a group
-* GET `/groups/<group-name/channels/<channel-name>/` - Returns info about a specific channel
+* GET `[API-Base]/channels/` - Returns a list of channels in a group
+* GET `[API-Base]/channels/<channel-name>/` - Returns info about a specific channel
 
-* POST `<group object JSON message>` to `/groups/` - Create a new group
- * HTTP 201 - Message accepted, group will be created
- * HTTP 400 - Invalid request, something wrong with your group structure
- * HTTP 403 - Permission denied, you are not allowed to make new groups
- * HTTP 501 - Not implemented, this server has a fixed set of available groups
-
-* POST `<channel object JSON message>` to `/groups/<group-name>/channels/` - Create a new channel
+* POST `<channel object JSON message>` to `[API-Base]/channels/` - Create a new channel
  * HTTP 201 - Message accepted, channel will be created
  * HTTP 400 - Invalid request, something wrong with your channel structure
  * HTTP 403 - Permission denied, you are not allowed to make new channels
  * HTTP 501 - Not implemented, this server has a fixed set of available channels
 
-* POST `<taxii message(s)>` to `/groups/<group-name>/channels/<channel-name>/` - Add TAXII message(s) to the channel
+* POST `<taxii message(s)>` to `/channels/<channel-name>/` - Add TAXII message(s) to the channel
  * HTTP 202 - Message(s) accepted, message will be transmitted to the channel
  * HTTP 400 - Invalid request, something wrong with your message structure
  * HTTP 403 - Permission denied, you can not post to this channel
  * HTTP 501 - Not implemented (This is a read only channel)
 
-* GET `/groups/<group-name>/channels/<channel-name>/[?param1=val1...]` - Get TAXII messages from a channel with an optional filter
+* GET `/channels/<channel-name>/[?param1=val1...]` - Get or Create a subscription and get TAXII messages from the channel with the specified filter. For more on subscriptions, see below.
  * HTTP 200 - Response fulfilled
  * HTTP 204 - No new data
  * HTTP 400 - Invalid request
@@ -45,25 +43,10 @@
 4. We should think about long polling vs. other options
  1. https://developer.mozilla.org/en-US/docs/Web/API/EventSource
 5. Should the REST API include mechanisms for modifying permissions, or should that be an implementation-specific thing?
-6. Groups. Does the current design work?
+6. Groups are no longer in the API. Does that work?
+7. Should getting messages be a GET? These responses shouldn't be cached, so maybe not.
 
 ## Control Messages
-
-### Group Create Object
-```python
-{
- "name": "<group-name>",
- "description": "[group-description]", # Optional user-friendly description of what this group contains
- "permissions": {}, # Some type of TBD structure to denote who can see channels in this group
- "channels": [CHANNEL objects] # Not present in POST - present in GET, returns channels that exist in this group
- # Other fields?
-}
-```
-
-**Open questions:**
-
-1. Should it be possible to specify a list of channel_create messages in a group_create message?
-
 
 ### Channel Create Object
 ```python
@@ -79,3 +62,21 @@
 **Open questions:**
 
 1. Should permissions be somehow provided/optional in the message?
+2. Is there a way to "invite" people to a channel?
+
+## Subscriptions
+Subscriptions are currently proposed as an implementation of the PubSub subscription model - a client requests messages from a channel that meet a particular filter. A subscription is uniquely identified by a user-id, `API-Base` + channel name, and the selector (e.g., GET parameters). 
+
+Subscription lifecycle:
+
+1. An authenticated client does an HTTP GET to a channel
+ 1. Server does a "get or create" action on the subscription
+ 2. If the subscription already existed, the server responds with queued messages (if any)
+ 3. If the subscription was created, the server waits for some new messages before returning
+
+Other parameters:
+
+1. If a client does not reconnect within `<timeout>`, the subscription can be automatically discarded
+2. The number of messages queued for a particular subscription may be enforced, either by total message size or by number of outstanding messages.
+3. There is no subscription ID (at least in terms of client/server comms; the server can do whatever it wants to track subscriptions) - the subscription ID is implicit and is nominally a triple of user-id, channel URL, and selector.
+
