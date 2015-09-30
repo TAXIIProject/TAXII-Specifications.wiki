@@ -11,7 +11,11 @@ Well-known group discovery URL: `http://$host:$port/t2/list-groups`
 
 Well-known default group API Base: `http://$host:$port/t2/default/`
 
-Therefore, the Default indicator channel would live at: `http://$host:$port/t2/default/`
+Therefore, the Default indicator channel would live at: `http://$host:$port/t2/default/channels/indicator/`
+
+**Open Questions**:
+
+* Do we want a group discovery capability?
 
 ## URL Scheme
 
