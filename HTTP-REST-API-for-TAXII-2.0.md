@@ -20,7 +20,6 @@ Therefore, the Default indicator channel would live at: `http://$host:$port/t2/d
 ## URL Scheme
 
 * `[API-Base]/channels/<channel-name>/`
-* `[API-Base]/management/<tbd>/` (This is currently being explored)
 
 ## API Methods
 
