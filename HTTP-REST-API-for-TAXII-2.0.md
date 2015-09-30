@@ -3,7 +3,15 @@
 TAXII functionality lives at what is currently being called an `API-Base`. The `API-Base` is some valid URL (e.g., `https://subdomain.example.com:12345/optional-part/`. This forms the root of the REST API. A TAXII Server must have at least one `API-Base`, and may have multiple `API-Bases`.
 
 ## DNS SRV
-We want DNS SRV records for DNS-based discovery of TAXII. DNS SRV allows, for a particular domain and service (e.g., TAXII on example.com), a host and port to be listed. The specification will need to standardize an algorithm for coming up with a well-known `API-Base` from the DNS SRV record (e.g., `https://$host:$port/well-known-value/`).
+We want DNS SRV records for DNS-based discovery of TAXII. DNS SRV allows, for a particular domain and service (e.g., TAXII on example.com), a host and port to be listed. 
+
+Example DNS SRV Record: `_taxii_2._tcp.example.com. 86400 IN SRV 0 5 443 taxii.example.com`
+
+Well-known group discovery URL: `http://$host:$port/t2/list-groups`
+
+Well-known default group API Base: `http://$host:$port/t2/default/`
+
+Therefore, the Default indicator channel would live at: `http://$host:$port/t2/default/`
 
 ## URL Scheme
 
