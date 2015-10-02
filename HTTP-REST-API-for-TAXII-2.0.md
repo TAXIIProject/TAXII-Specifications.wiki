@@ -7,7 +7,7 @@ We want DNS SRV records for DNS-based discovery of TAXII. DNS SRV allows, for a 
 
 Example DNS SRV Record: `_taxii_2._tcp.example.com. 86400 IN SRV 0 5 443 taxii.example.com`
 
-Well-known group discovery URL: `http://$host:$port/t2/list-groups`
+Well-known group discovery URL: `http://$host:$port/t2/groups/`
 
 Well-known default group API Base: `http://$host:$port/t2/default/`
 
@@ -20,8 +20,11 @@ Therefore, the Default indicator channel would live at: `http://$host:$port/t2/d
 ## URL Scheme
 
 * `[API-Base]/channels/<channel-name>/`
+* `/t2/apis/`
 
 ## API Methods
+
+* GET `/t2/apis/` - Returns a list of available API-Bases
 
 * GET `[API-Base]/channels/` - Returns a list of channels in a group
 * GET `[API-Base]/channels/<channel-name>/` - Returns info about a specific channel
