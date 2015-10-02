@@ -24,7 +24,7 @@ As a note, the Default indicator channel would be accessed at: `https://<host>:<
 ## Discovery URL Scheme
 The Discovery URL scheme is as follows:
 
-* HTTP GET `https://<host>:<port>/t2/default/apis` - Return a list of available `API-Bases`
+* HTTP GET `https://<host>:<port>/t2/api_bases` - Return a list of available `API-Bases`
 
 Note that in this version of TAXII, the creation, modification, and deletion of `API-Bases` is not specified; only the listing of available `API-Bases` is specified. Implementers are free to extend TAXII for the purpose of `API-Base` creation, modification, and/or deletion.
 
