@@ -1,38 +1,42 @@
 # HTTP REST API Documentation
 
-The TAXII REST API is an HTTP-based model for exchanging threat information and discovering a TAXII Server's capabilities. 
+The TAXII REST API is an HTTP-based model for exchanging threat information and discovering a TAXII Server's capabilities. TAXII servers MUST use HTTPS. HTTP implementations, even if they conform to all other requirements, are not considered to be TAXII conformant.
 
-TAXII Channels that are related in some way are all organized at a common root URL, called an `API-Base`. A TAXII Server MUST have at least one `API-Base`. A TAXII server may have multiple `API-Bases`. TAXII defines one well-known `API-Base` that all TAXII Servers MUST implement. TAXII imposes no rules on additional `API-Bases`.
+TAXII Channels that are related in some way are all organized at a common root URL, called an `API-Base`. A TAXII Server MUST have at least one `API-Base`. A TAXII server may have multiple `API-Bases`. TAXII defines one well-known `API-Base` that all TAXII Servers MUST implement. TAXII imposes no rules on additional `API-Bases`. Additionally, all TAXII Servers MUST implement the well-known Discovery URL.
 
 TAXII Discovery is done at the management root, which is not contained in an API Base.
 
- For a particular domain (e.g, `example.com`), 
-
-TAXII functionality lives at what is currently being called an `API-Base`. The `API-Base` is some valid URL (e.g., `https://subdomain.example.com:12345/optional-part/`. This forms the root of the REST API. A TAXII Server must have at least one `API-Base`, and may have multiple `API-Bases`.
-
 ## DNS SRV
-We want DNS SRV records for DNS-based discovery of TAXII. DNS SRV allows, for a particular domain and service (e.g., TAXII on example.com), a host and port to be listed. 
+TAXII defines a DNS Service (SRV) record for automated discovery. A DNS SRV record identifies a server name and port for a particular service name (e.g,. `_taxii2`) under a particular domain (e.g., `example.com`). This section describes an example DNS SRV record and defines rules for generating the default `API-Base` and the discovery URL.
 
-Example DNS SRV Record: `_taxii_2._tcp.example.com. 86400 IN SRV 0 5 443 taxii.example.com`
+Per the DNS SRV RFC, TAXII defines the following label for TAXII 2.x: `_taxii2`. An example DNS SRV record follows:
 
-Well-known group discovery URL: `http://$host:$port/t2/groups/`
+`_taxii2._tcp.example.com. 86400 IN SRV 0 5 443 taxii.example.com`
 
-Well-known default group API Base: `http://$host:$port/t2/default/`
+Using `<host>` and `<port>` as variables to hold hostname and port number, the following rules are used to generate the discovery URL and the well-known `API-Base`
 
-Therefore, the Default indicator channel would live at: `http://$host:$port/t2/default/channels/indicator/`
+Well-known Discovery URL: `https://<host>:<port>/t2/`
 
-**Open Questions**:
+Well-known default group API Base: `https://<host>:<port>/t2/default/`
 
-* Do we want a group discovery capability?
+As a note, the Default indicator channel would be accessed at: `https://<host>:<port>/t2/default/channels/indicator/`
 
-## URL Scheme
+## Discovery URL Scheme
+The Discovery URL scheme is as follows:
+
+* HTTP GET `https://<host>:<port>/t2/default/apis` - Return a list of available `API-Bases`
+
+Note that in this version of TAXII, the creation, modification, and deletion of `API-Bases` is not specified; only the listing of available `API-Bases` is specified. Implementers are free to extend TAXII for the purpose of `API-Base` creation, modification, and/or deletion.
+
+## API-Base URL Scheme
+An `API-Base` is any valid HTTPS URL (e.g., `https://subdomain.example.com:12345/whatever/`)
+
+From the `API-Base`, the following URLs are valid:
 
 * `[API-Base]/channels/<channel-name>/`
-* `/t2/apis/`
+* `[API-Base]/channels/`
 
 ## API Methods
-
-* GET `/t2/apis/` - Returns a list of available API-Bases
 
 * GET `[API-Base]/channels/` - Returns a list of channels in a group
 * GET `[API-Base]/channels/<channel-name>/` - Returns info about a specific channel
