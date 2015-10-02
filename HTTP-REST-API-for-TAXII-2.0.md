@@ -15,9 +15,9 @@ Per the DNS SRV RFC, TAXII defines the following label for TAXII 2.x: `_taxii2`.
 
 Using `<host>` and `<port>` as variables to hold hostname and port number, the following rules are used to generate the discovery URL and the well-known `API-Base`
 
-Well-known Discovery URL: `https://<host>:<port>/t2/`
+Well-known Discovery URL: `https://<host>:<port>/t2/api_bases/`
 
-Well-known default group API Base: `https://<host>:<port>/t2/default/`
+Well-known API Base: `https://<host>:<port>/t2/default/`
 
 As a note, the Default indicator channel would be accessed at: `https://<host>:<port>/t2/default/channels/indicator/`
 
@@ -38,7 +38,7 @@ From the `API-Base`, the following URLs are valid:
 
 ## API Methods
 
-* GET `[API-Base]/channels/` - Returns a list of channels in a group
+* GET `[API-Base]/channels/` - Returns a list of channels
 * GET `[API-Base]/channels/<channel-name>/` - Returns info about a specific channel
 
 * POST `<channel object JSON message>` to `[API-Base]/channels/` - Create a new channel
