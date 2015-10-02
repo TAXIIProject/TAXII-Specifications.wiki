@@ -1,5 +1,13 @@
 # HTTP REST API Documentation
 
+The TAXII REST API is an HTTP-based model for exchanging threat information and discovering a TAXII Server's capabilities. 
+
+TAXII Channels that are related in some way are all organized at a common root URL, called an `API-Base`. A TAXII Server MUST have at least one `API-Base`. A TAXII server may have multiple `API-Bases`. TAXII defines one well-known `API-Base` that all TAXII Servers MUST implement. TAXII imposes no rules on additional `API-Bases`.
+
+TAXII Discovery is done at the management root, which is not contained in an API Base.
+
+ For a particular domain (e.g, `example.com`), 
+
 TAXII functionality lives at what is currently being called an `API-Base`. The `API-Base` is some valid URL (e.g., `https://subdomain.example.com:12345/optional-part/`. This forms the root of the REST API. A TAXII Server must have at least one `API-Base`, and may have multiple `API-Bases`.
 
 ## DNS SRV
