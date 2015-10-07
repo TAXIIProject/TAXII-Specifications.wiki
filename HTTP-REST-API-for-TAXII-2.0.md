@@ -106,3 +106,8 @@ Other parameters:
 2. The number of messages queued for a particular subscription may be enforced, either by total message size or by number of outstanding messages.
 3. There is no subscription ID (at least in terms of client/server comms; the server can do whatever it wants to track subscriptions) - the subscription ID is implicit and is nominally a triple of user-id, channel URL, and selector.
 
+## Other features Under Discussion
+
+* Rate Limiting (maybe an X-Rate-Limit header?). We need to define what this means.
+* max_size - A way for a client to tell the server what the max size of a response they can handle is.
+ * Corner case: What happens when one message exceeds the max_size? Does it get discarded? Sent anyway? Is an alert generated?
