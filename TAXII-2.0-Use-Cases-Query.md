@@ -48,6 +48,7 @@ Give me incidents with a particular asset, identified by IP
 2) Give me all TTPs with a name that contains ABC, and have observables in the following net block 4.0.0.0/8 and happened during January or February of 2015
 
 ### Candidate Query Languages
+* REST-based Query (https://taxiiproject.github.io/taxii2/notional-query-api/)
 * XPath
 * Key/Value Pairs
 * Cypher (http://neo4j.com/developer/cypher-query-language/)
