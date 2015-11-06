@@ -60,3 +60,5 @@ collections:
 ```
 
 Backward compatible TAXII implementations could listen for TAXII 1.1 and TAXII 1.0 Discovery Requests on the same URL, and those requests would be distinguished by the presence of X-TAXII-Headers.
+
+-- THIS IS A TEST EDIT --
