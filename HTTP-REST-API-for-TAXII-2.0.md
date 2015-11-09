@@ -33,8 +33,8 @@ An `API-Base` is any valid HTTPS URL (e.g., `https://subdomain.example.com:12345
 
 From the `API-Base`, the following URLs are valid:
 
-* `[API-Base]/channels/<channel-name>/`
 * `[API-Base]/channels/`
+* `[API-Base]/channels/<channel-name>/`
 
 ## API Methods
 
@@ -47,13 +47,13 @@ From the `API-Base`, the following URLs are valid:
  * HTTP 403 - Permission denied, you are not allowed to make new channels
  * HTTP 501 - Not implemented, this server has a fixed set of available channels
 
-* POST `<taxii message(s)>` to `/channels/<channel-name>/` - Add TAXII message(s) to the channel
+* POST `<taxii message(s)>` to `[API-Base]/channels/<channel-name>/` - Add TAXII message(s) to the channel
  * HTTP 202 - Message(s) accepted, message will be transmitted to the channel
  * HTTP 400 - Invalid request, something wrong with your message structure
  * HTTP 403 - Permission denied, you can not post to this channel
  * HTTP 501 - Not implemented (This is a read only channel)
 
-* GET `/channels/<channel-name>/[?param1=val1...]` - Get or Create a subscription and get TAXII messages from the channel with the specified filter. For more on subscriptions, see below.
+* GET `[API-Base]/channels/<channel-name>/[?param1=val1...]` - Get or Create a subscription and get TAXII messages from the channel with the specified filter. For more on subscriptions, see below.
  * HTTP 200 - Response fulfilled
  * HTTP 204 - No new data
  * HTTP 400 - Invalid request
